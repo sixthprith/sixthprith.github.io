@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prithviksit Pakala | AI solutions engineer</title>
-<meta name="description" content="Prithviksit Pakala: solutions engineer and MS Information Systems student at the University of Florida. Conversational AI, pre-sales consulting, and a live launch tracker for the Space Coast. Available May 2027.">
-<meta property="og:title" content="Prithviksit Pakala | AI solutions engineer">
-<meta property="og:description" content="Pre-sales consulting, voice AI testing, and a live launch tracker for Florida's Space Coast.">
+<title>Prithviksit Pakala | AI engineer — agents, evaluation, conversational AI</title>
+<meta name="description" content="Prithviksit Pakala builds AI agents and measures where they fail: planning, tool use, cited retrieval and automatic grading, plus behavioral testing of enterprise voice agents. Also two years of AI pre-sales and solution consulting. MS Information Systems, University of Florida, available May 2027.">
+<meta property="og:title" content="Prithviksit Pakala | AI engineer — agents, evaluation, conversational AI">
+<meta property="og:description" content="I build AI agents, then I try to break them. Agent building and evaluation first, AI pre-sales consulting second.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Caveat:wght@700&family=Saira+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <meta name="theme-color" content="#0f1216">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
@@ -24,11 +24,13 @@
   <div class="wrap">
     <a class="brand" href="#top">Prithviksit Pakala</a>
     <nav aria-label="Main">
-      <a class="hide-sm" href="#featured">Case study</a>
+      <a class="hide-sm" href="#featured">Featured</a>
+      <a class="hide-sm" href="#testing">How I test</a>
       <a class="hide-sm" href="#experience">Experience</a>
       <a class="hide-sm" href="#sky-watch">Sky Watch</a>
       <a class="hide-sm" href="#projects">Projects</a>
       <a class="hide-sm" href="#skills">Skills</a>
+      <a href="https://github.com/sixthprith" target="_blank" rel="noopener">GitHub</a>
       <a class="btn small" href="https://www.linkedin.com/in/prithviksit" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
   </div>
@@ -40,9 +42,10 @@
   <div class="wrap">
     <div>
       <h1>Prithviksit Pakala</h1>
-      <p class="lede">I turn enterprise business problems into working AI systems. Two years across the full pre-sales arc, from discovery and demos to proofs of concept and RFPs, with hands-on delivery behind it.</p>
+      <p class="lede hook">I build AI agents, then I try to break them.</p>
+      <p class="sublede">Two years delivering AI for enterprise clients in healthcare, government and education, including virtual agents I built and took to production, and a summer spent proving where enterprise voice agents actually fail.</p>
       <ul class="facts">
-        <li><span>Looking for</span> AI solutions engineer roles</li>
+        <li><span>Looking for</span> Agent engineering and AI solutions roles</li>
         <li><span>Available</span> May 2027</li>
         <li><span>Studying</span> MS Information Systems, University of Florida (GPA 3.80)</li>
         <li><span>Based in</span> Gainesville, Florida</li>
@@ -88,18 +91,70 @@
   <div class="wrap">
     <div>
       <p class="tagline">Featured case study</p>
-      <h2>Never miss a sign: an escalation trigger for a food pantry, built inside its own Salesforce</h2>
-      <p style="margin-top:1rem">A Jacksonville food pantry was losing crisis signals in volunteers' notes. In nine weeks, as client-facing co-PM of a nine-person team, I helped teach its own Salesforce to raise a flag, match a resource, and put the right person on a dashboard the next morning. No code, no new licences, no client data touched.</p>
+      <h2>Aegis Health: an agentic healthcare assistant that grades its own answers</h2>
+      <p class="sub">Capstone, Applied Generative AI Specialization, Michigan Engineering (Jul 2026)</p>
+      <p>Ask it to book a nephrologist for a 70-year-old with chronic kidney disease and it doesn't answer in one shot. It plans the steps, finds the patient, reads the history, books the earliest slot with the right specialist, cites trusted sources, and then scores its own reply.</p>
       <div class="actions">
-        <a class="btn" href="ucom.html">Read the case study</a>
+        <a class="btn" href="https://github.com/sixthprith/aegis-health-capstone" target="_blank" rel="noopener">View the code on GitHub</a>
+        <a class="btn ghost" href="https://aegis-health-capstone-99.streamlit.app" target="_blank" rel="noopener">Try the live demo</a>
       </div>
+      <p class="repo"><a href="https://github.com/sixthprith/aegis-health-capstone" target="_blank" rel="noopener">github.com/sixthprith/aegis-health-capstone</a></p>
     </div>
     <ol class="stages">
-      <li><b>Enroll</b><span>One question set, and a sign-up form in four languages.</span><i>Prototyped</i></li>
-      <li><b>Screen and flag</b><span>Risk signals raise a flag and land on a dashboard.</span><i class="built">Built</i></li>
-      <li><b>Refer</b><span>Each flag reason matched to a resource.</span><i>Designed</i></li>
-      <li><b>Track</b><span>Status per flag, and the outcomes that matter.</span><i>Handed on</i></li>
+      <li><b>Plan</b><span>Breaks a request into ordered sub-goals, each mapped to a tool.</span><i>Planner</i></li>
+      <li><b>Act</b><span>Chains patient lookup, EHR reads and writes, and booking.</span><i>5 tools</i></li>
+      <li><b>Ground</b><span>Answers medical questions from MedlinePlus, with citations.</span><i>Cited RAG</i></li>
+      <li><b>Grade</b><span>Scores every reply for relevance and groundedness.</span><i class="built">Self-graded</i></li>
     </ol>
+  </div>
+  <div class="wrap detail">
+    <div>
+      <h3>What it does</h3>
+      <ul>
+        <li>A planner decomposes each request into ordered sub-goals instead of answering in one shot.</li>
+        <li>Tools are chained across a patient database, EHR reads and writes, and appointment booking, with shared state between steps.</li>
+        <li>A cited RAG pipeline answers medical questions from MedlinePlus, using FAISS retrieval.</li>
+        <li>Short-term working memory, plus long-term memory that persists across sessions.</li>
+      </ul>
+      <p class="stack">Python, Streamlit, FAISS, SQLite. About 2,400 lines.</p>
+    </div>
+    <div class="why">
+      <h3>The part nobody asked for</h3>
+      <p>The brief didn't require an evaluation layer. I built one because an agent you can't measure is an agent you can't trust.</p>
+      <ul>
+        <li><strong>Every response is auto-graded</strong> on relevance and groundedness, with the grade shown beside the reply.</li>
+        <li><strong>Every tool call is timed and logged,</strong> so latency and success rate are tracked per tool.</li>
+        <li><strong>Model calls fail soft.</strong> A provider chain runs Anthropic, then Groq, then a deterministic offline engine, so a failed call degrades instead of crashing.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="testing">
+  <div class="wrap">
+    <div class="head">
+      <h2>How I test an agent</h2>
+      <p>The useful question is never "was the answer bad?" It is "which component produced that behavior?" Every failure I log goes into one of four buckets, because each one points at a different part of the system.</p>
+    </div>
+    <dl class="rows">
+      <div><dt>Intent misrecognition</dt><dd>The caller's goal is mapped to the wrong intent, usually through phrasing, an accent or a language the agent hasn't seen; I isolate it by replaying one goal in many wordings and checking the classified intent before any reply is generated.</dd></div>
+      <div><dt>Lost context</dt><dd>Something established earlier, like an account number or a constraint, disappears at a hand-off between turns or tools; I seed it early and probe for it at every later turn to find the step where it drops.</dd></div>
+      <div><dt>Failed recovery</dt><dd>After a misunderstanding or a tool error, the agent loops, repeats itself or ends the conversation; I inject one controlled error mid-conversation and watch what the next turns do.</dd></div>
+      <div><dt>Mishandled sentiment</dt><dd>The content is right but the response ignores frustration or distress, or escalates too late; I run the same task with personas that differ only in mood.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="also" id="ucom">
+  <div class="wrap">
+    <article class="card-link">
+      <div>
+        <p class="tagline">Client case study</p>
+        <h3>Never miss a sign: an escalation trigger for a food pantry, built inside its own Salesforce</h3>
+        <p>As client-facing co-PM of a nine-person pro bono team, I helped a Jacksonville food pantry turn crisis signals lost in volunteers' notes into flags on a dashboard. Nine weeks, no code, no new licences, no client data touched.</p>
+      </div>
+      <a class="btn ghost" href="ucom.html">Read the case study</a>
+    </article>
   </div>
 </section>
 
@@ -120,10 +175,10 @@
             <code>stage = "closed_won"</code>
           </aside>
           <ul>
-            <li>Designed and delivered technical evaluation demos for enterprise prospects including <strong>a global bank, a multi-trillion-dollar asset manager and a hotel group with thousands of properties</strong>. Each demo was built around a real failure and its catch, across touch-tone IVR, chat and agentic voice.</li>
-            <li>Ran synthetic-persona test campaigns against live customer agents across varied intents, accents and moods, then isolated where each agent broke down and turned it into a finding the client could act on.</li>
-            <li>Sole owner of account research and pipeline qualification across the Kore.ai, Genesys, NICE, Decagon and Sierra customer bases. Directed SOC 2 and HIPAA readiness strategy.</li>
-            <li>Worked directly with the CEO and CTO on product strategy, go-to-market and brand, including repositioning the platform and designing the website.</li>
+            <li>Wrote the conversation artifacts used to evaluate live enterprise voice agents: synthetic caller personas spanning varied intents, accents, moods and languages, with the call scripts and natural-language test scenarios run against them in production, including non-English handling.</li>
+            <li>Built the scoring framework behind those runs, grading every interaction on <strong>accuracy, consistency, error recovery and sentiment handling</strong>.</li>
+            <li>Maintained a failure taxonomy (intent misrecognition, lost context, failed recovery, mishandled sentiment) so each breakdown became a specific, actionable finding rather than a complaint.</li>
+            <li>Advised <strong>a global bank, a multi-trillion-dollar asset manager and a hotel group operating thousands of properties</strong> on conversation quality across touch-tone IVR, chat and agentic voice.</li>
           </ul>
         </div>
       </li>
@@ -148,8 +203,8 @@
           <p class="org">Cprime, formerly INRY. Full-time hours alongside my final undergraduate year.</p>
           <ul>
             <li>Designed and implemented NLP-powered virtual agents and workflow automations for HR and IT, reducing service resolution times by <strong>up to 60%</strong>.</li>
-            <li>Turned client requirements into ServiceNow applications and portal experiences.</li>
-            <li>Led system validation and QA testing across enterprise environments, and ran capability walkthroughs with stakeholders.</li>
+            <li>Owned conversation QA for those virtual agents: wrote the test scripts, designed the edge cases a happy-path demo would never surface, and ran system validation across enterprise environments, including multilingual testing.</li>
+            <li>Turned client requirements into ServiceNow applications and portal experiences, and ran capability walkthroughs with stakeholders.</li>
           </ul>
         </div>
       </li>
@@ -241,10 +296,11 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Hiring for AI solutions? Let's talk.</h2>
+    <h2>Hiring for AI engineering or solutions? Let's talk.</h2>
     <div class="actions">
       <a class="btn" href="mailto:6prithviksit@gmail.com">6prithviksit@gmail.com</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/prithviksit" target="_blank" rel="noopener">View LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/sixthprith" target="_blank" rel="noopener">View GitHub</a>
     </div>
   </div>
 </section>

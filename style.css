@@ -254,3 +254,29 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var
 .plate.inline div + div { padding-left: 1rem; }
 @media (max-width: 860px) { .plate.inline { grid-template-columns: repeat(2, 1fr); } .plate.inline div:nth-child(3) { padding-left: 1rem; } }
 .case-hero .facts li { grid-template-columns: 6.5rem minmax(0, 46ch); }
+
+/* hero: one-line hook above the supporting line */
+.lede.hook { font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.05; max-width: 22ch; color: #fff; }
+.sublede { font-size: 1.15rem; line-height: 1.5; max-width: 44ch; margin-top: 0.9rem; color: #c9d2db; }
+
+/* featured case study detail */
+.feature .sub { color: var(--muted); font-size: 1rem; margin: 0.5rem 0 1rem; }
+.feature .repo { margin: 0.8rem 0 0; font-size: 1rem; }
+.feature .repo a { color: var(--link); }
+.feature .wrap.detail { margin-top: clamp(2rem, 4vw, 3rem); align-items: start; grid-template-columns: 1fr 1fr; }
+.detail h3 { margin-bottom: 0.75rem; }
+.detail ul { margin: 0; padding-left: 1.1rem; color: #d3dae1; }
+.detail li { margin-bottom: 0.5rem; }
+.detail li strong { color: #fff; }
+.detail .stack { color: var(--muted); font-size: 1rem; margin-top: 1rem; }
+.why { background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 6px; padding: 1.4rem 1.5rem; }
+.why > p { color: #fff; font-size: 1.1rem; margin-bottom: 1rem; }
+@media (max-width: 860px) { .feature .wrap.detail { grid-template-columns: 1fr; } }
+
+/* second case study card */
+.also { padding-block: clamp(2rem, 4vw, 3rem); }
+.card-link { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem 2.5rem; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: clamp(1.4rem, 3vw, 2rem); }
+.card-link .tagline { color: var(--amber); font-weight: 700; margin-bottom: 0.4rem; }
+.card-link h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 0.6rem; max-width: 30ch; }
+.card-link p:last-child { margin: 0; color: #c9d2db; }
+@media (max-width: 720px) { .card-link { grid-template-columns: 1fr; } }
